@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Ahmad Abdelgawwad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b1120;
+      color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      z-index: -1;
+    }
+
+    .glow1 {
+      background: #00c2ff;
+      top: -120px;
+      left: -100px;
+    }
+
+    .glow2 {
+      background: #7c3aed;
+      bottom: -150px;
+      right: -100px;
+    }
+
+    .glow3 {
+      background: #2563eb;
+      top: 40%;
+      left: 35%;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #67e8f9;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      color: #dbeafe;
+      text-decoration: none;
+      margin-left: 22px;
+      transition: 0.3s;
+      font-size: 0.98rem;
+    }
+
+    .nav-links a:hover {
+      color: #67e8f9;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      max-width: 1150px;
+      margin: auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text {
+      animation: fadeUp 1s ease;
+    }
+
+    .small-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(103, 232, 249, 0.1);
+      color: #67e8f9;
+      border: 1px solid rgba(103, 232, 249, 0.2);
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ffffff, #67e8f9, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text h2 {
+      font-size: 1.35rem;
+      color: #cbd5e1;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      max-width: 650px;
+      color: #dbeafe;
+      margin-bottom: 28px;
+      font-size: 1.05rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: white;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      position: relative;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(103,232,249,0.7), rgba(96,165,250,0.3), rgba(124,58,237,0.5));
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .profile-box {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      font-weight: bold;
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.35);
+    }
+
+    .hero-card h3 {
+      text-align: center;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      text-align: center;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .mini-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .mini-info div {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: #e2e8f0;
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .section-text {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: #94a3b8;
+    }
+
+    .about-box,
+    .skills-box,
+    .contact-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .about-box p,
+    .contact-box p {
+      color: #dbeafe;
+      font-size: 1rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 28px;
+      transition: 0.35s;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(103, 232, 249, 0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(103,232,249,0.35);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.97rem;
+    }
+
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill span {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #f8fafc;
+      font-weight: bold;
+    }
+
+    .bar {
+      width: 100%;
+      height: 15px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #2563eb, #7c3aed);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+      transition: 0.35s;
+    }
+
+    .project:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(124, 58, 237, 0.22);
+    }
+
+    .project h3 {
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .project p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-right: 8px;
+      margin-top: 8px;
+      background: rgba(103, 232, 249, 0.1);
+      color: #67e8f9;
+      border: 1px solid rgba(103, 232, 249, 0.2);
+    }
+
+    .contact-box {
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      margin-bottom: 14px;
+      font-size: 1.5rem;
+    }
+
+    .contact-box a {
+      color: #67e8f9;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      padding: 28px 20px;
+      color: #94a3b8;
+      margin-top: 20px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatCard {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .cards,
+      .project-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 1.9rem;
+      }
+
+      .hero-card,
+      .about-box,
+      .skills-box,
+      .contact-box,
+      .card,
+      .project {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow glow1"></div>
+  <div class="bg-glow glow2"></div>
+  <div class="bg-glow glow3"></div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Ahmad Portfolio</div>
+      <div class="nav-links">
+        <a href="#about">Über mich</a>
+        <a href="#skills">Stärken</a>
+        <a href="#knowledge">Kenntnisse</a>
+        <a href="#projects">Projekte</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <div class="hero-text">
+        <div class="small-tag">Schülerportfolio • 9. Klasse</div>
+        <h1>Ahmad Abdelgawwad</h1>
+        <h2>15 Jahre | Technik, PCs, Office und Sport</h2>
+        <p>
+          Hallo, ich bin Ahmad. Ich bin 15 Jahre alt und interessiere mich für
+          Technik, Computer und Sport. Ich arbeite gerne am PC und finde es cool,
+          neue Sachen am Computer auszuprobieren.
+        </p>
+        <div class="buttons">
+          <a href="#about" class="btn btn-primary">Mehr über mich</a>
+          <a href="#projects" class="btn btn-secondary">Meine Projekte</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile-box">A</div>
+        <h3>Kurz über mich</h3>
+        <p>Hier sieht man ein paar Infos über mich</p>
+
+        <div class="mini-info">
+          <div><strong>Name:</strong> Ahmad Abdelgawwad</div>
+          <div><strong>Alter:</strong> 15 Jahre</div>
+          <div><strong>Klasse:</strong> 9. Klasse</div>
+          <div><strong>Interessen:</strong> Technik, PCs, Office, Sport</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Über mich</h2>
+      <p class="section-text">
+        Hier sieht man kurz, wer ich bin und was mich interessiert.
+      </p>
+      <div class="about-box">
+        <p>
+          Ich heiße Ahmad Abdelgawwad, bin 15 Jahre alt und gehe in die 9. Klasse.
+          In meiner Freizeit mache ich gerne Sachen mit Technik und Computer.
+          Ich interessiere mich vor allem für PCs und dafür, wie sie funktionieren.
+        </p>
+        <br>
+        <p>
+          In der Schule arbeite ich auch gerne mit dem Computer. Mit Word,
+          PowerPoint und Excel komme ich gut klar. Vor allem PowerPoint macht
+          mir Spaß, weil ich gerne Präsentationen gestalte. Sport mag ich auch,
+          weil man dabei aktiv ist und einen Ausgleich zur Schule hat.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Meine Stärken</h2>
+      <p class="section-text">
+        Das sind Bereiche, die gut zu mir passen.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Technik</h3>
+          <p>
+            Ich interessiere mich für Computer, PCs und allgemein für Technik.
+            Ich schaue mir gerne an, wie Sachen funktionieren.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Office-Programme</h3>
+          <p>
+            Ich arbeite in der Schule oft mit Word, PowerPoint und Excel.
+            Besonders mit PowerPoint kann ich gut arbeiten.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Sport und Disziplin</h3>
+          <p>
+            Sport macht mir Spaß und gehört zu meiner Freizeit dazu.
+            Dabei kann ich mich auspowern und fit bleiben.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="knowledge">
+    <div class="container">
+      <h2 class="section-title">IT- und Office-Kenntnisse</h2>
+      <p class="section-text">
+        Eine Übersicht über Programme und Bereiche, in denen ich schon gute Erfahrungen habe.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Microsoft Word</h3>
+          <p>
+            Mit Word kann ich Texte schreiben und ordentlich gestalten.
+            Ich nutze es oft für Aufgaben in der Schule.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Microsoft PowerPoint</h3>
+          <p>
+            Mit PowerPoint kann ich Präsentationen machen und Folien gut gestalten.
+            Damit kenne ich mich am besten aus.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Microsoft Excel</h3>
+          <p>
+            Mit Excel kann ich Tabellen machen und Daten eintragen.
+            Die Grundlagen kann ich schon gut.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Computer / PC</h3>
+          <p>
+            Ich interessiere mich für Computer und kenne mich damit ganz gut aus.
+            Vor allem PCs finde ich spannend.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Internet und Recherche</h3>
+          <p>
+            Ich kann im Internet Informationen suchen und passende Sachen
+            für Schule und Aufgaben finden.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Digitales Arbeiten</h3>
+          <p>
+            Ich arbeite gerne digital und probiere auch neue Programme aus.
+            Mit Technik komme ich meistens gut klar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Skill-Balken</h2>
+      <p class="section-text">
+        Eine Übersicht über meine Interessen und Kenntnisse.
+      </p>
+
+      <div class="skills-box">
+        <div class="skill">
+          <span><span>Technik / Computer</span><span>90%</span></span>
+          <div class="bar"><div class="fill" style="width: 88%;"></div></div>
+        </div>
+
+        <div class="skill">
+          <span><span>PowerPoint</span><span>92%</span></span>
+          <div class="bar"><div class="fill" style="width: 92%;"></div></div>
+        </div>
+
+        <div class="skill">
+          <span><span>Word</span><span>88%</span></span>
+          <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+        </div>
+
+        <div class="skill">
+          <span><span>Excel</span><span>78%</span></span>
+          <div class="bar"><div class="fill" style="width: 78%;"></div></div>
+        </div>
+
+        <div class="skill">
+          <span><span>Blender</span><span>85%</span></span>
+          <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+        </div>
+
+        <div class="skill">
+          <span><span>VS Code</span><span>77%</span></span>
+          <div class="bar"><div class="fill" style="width: 82%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Meine Projekte / Beispiele</h2>
+      <p class="section-text">
+        Hier sind ein paar passende Beispiele zu meinen Interessen und Fähigkeiten.
+      </p>
+
+      <div class="project-list">
+        <div class="project">
+          <h3>Projekt 1: Eine Restaurantseite in VS Code gecodet</h3>
+          <p>
+            das war mein erster Vs Codde Projekt.
+            Da habe ich die Grundlagen von Coden gelernt.
+          </p>
+          <span class="tag">VS Code</span>
+        
+        </div>
+
+        <div class="project">
+          <h3>Projekt 2: Blender Projekt</h3>
+          <p>
+           Da habe ich eine Mensch modelliert.
+           ich  habe die Grunlagen von Blender gelernt
+          </p>
+          <span class="tag">Blender</span>
+          
+        </div>
+
+        <div class="project">
+          <h3>Projekt 3: Tabellenarbeit mit Excel</h3>
+          <p>
+            In Excel habe ich einfache Tabellen gemacht und Daten eingetragen.
+            Dadurch konnte ich Sachen besser ordnen.
+          </p>
+          <span class="tag">Excel</span>
+          <span class="tag">Tabellen</span>
+        </div>
+
+        <div class="project">
+          <h3>Projekt 4: Portofolioseite also diese Seite</h3>
+          <p>
+          Da habe ich fast alles schon genutzt was ich kann.
+
+          </p>
+          <span class="tag">VS Code</span>
+         
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Kontakt</h2>
+      <p class="section-text">
+        Das war meine Portfolio-Seite.
+      </p>
+
+      <div class="contact-box">
+        <h3>Danke, dass du meine Seite angeschaut hast</h3>
+        <p><strong>Name:</strong> Ahmad Abdelgawwad</p>
+        <p><strong>Alter:</strong> 15 Jahre</p>
+        <p><strong>Klasse:</strong> 9. Klasse</p>
+        <p><strong>Stärken:</strong> Technik, PowerPoint, Word, Excel, Sport</p>
+        <p>
+          <strong>E-Mail:</strong>
+          <a href="mailto:ahmadabdelgawwad25@gmail.com">ahmadabdelgawwad25@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
